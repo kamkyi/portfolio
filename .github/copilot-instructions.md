@@ -1,9 +1,9 @@
 # Copilot Instructions For This Repository
 
 ## Context
-- This is a **professional portfolio website** built with HTML, CSS, and JavaScript.
+- This is a **professional portfolio website** built with React (Create React App), CSS, and JavaScript.
 - Generate production-quality, readable code that preserves a premium, professional visual style.
-- Visual reference direction: **Tesla-inspired** (minimal, clean, high-contrast, premium).
+- Visual reference direction: **"Paper & Phosphor" modern retro** (see AGENTS.md): editorial serif + IBM Plex, light and dark themes, restrained retro computing details.
 
 ## Required UI Standards
 - Maintain **consistent spacing, padding, radius, and color usage**.

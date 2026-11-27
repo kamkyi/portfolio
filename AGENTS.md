@@ -6,12 +6,21 @@
 - Keep tone professional, concise, and credibility-focused (not overly casual).
 
 ## Visual Direction
-- The UI direction is **"Midnight Navy"**: a dark theme built on near-black (`--black`) grounds
-  layered with deep navy blue (`--navy-*`) surfaces and a single electric-blue accent (`--accent`).
+- The UI direction is **"Paper & Phosphor"** (modern retro): premium editorial typography combined
+  with restrained 1980s–90s computing details (window chrome, terminal, pixel monogram, hard 1px rules,
+  small offset shadows, faint grain and CRT scanlines).
+- Two themes share one token set: **light "paper"** (warm stock `--bg`, ink text) and **dark "phosphor"**
+  (warm charcoal `--bg`, amber accent). Both are defined in `:root` / `[data-theme]` in `src/styles.css`.
+- Typography: `--font-display` (Instrument Serif) for headings, `--font-sans` (IBM Plex Sans) for body,
+  `--font-mono` (IBM Plex Mono) for technical labels, metadata, and data.
+- A single accent (`--accent`, burnt orange / amber) marks CTAs, active states, and verified metrics.
 - Gold (`--gold`) is reserved exclusively for the featured Google credential. Do not reuse it elsewhere.
 - Keep layouts clean, high-contrast, and uncluttered; the site is read by recruiters and HR first.
-- Prefer strong typography, generous whitespace, and simple geometry over decorative effects.
-- Avoid neon rainbows and excessive motion. Glows are subtle and used only to mark emphasis.
+- Avoid neon, gradients, glassmorphism, and excessive motion. Retro details stay subtle.
+
+## Content Accuracy
+- `src/portfolioData.js` is the single content source; every claim must be traceable to the current CV
+  (`public/resume/Wai_Hyn_Htun_CV.pdf`) or a public repository. Do not add unverified metrics or titles.
 
 ## Design System Rules (Must Follow)
 - Do not introduce random spacing, radius, or colors.
@@ -35,11 +44,11 @@
 
 ## Color Theory
 - Keep the palette professional and cohesive.
-- Follow the `60-30-10` balance on a dark base:
-  - `60%` black / deep-navy grounds and surfaces
-  - `30%` navy structure, borders, and muted text
-  - `10%` electric blue accent (CTAs, active states, highlights)
-- Default to navy/neutral unless an accent is clearly justified.
+- Follow the `60-30-10` balance in both themes:
+  - `60%` paper / charcoal grounds and surfaces
+  - `30%` ink structure, borders, and muted text
+  - `10%` accent (CTAs, active states, highlights)
+- Default to neutral unless an accent is clearly justified.
 - Ensure text/background contrast meets WCAG AA at minimum.
 - Avoid adding new colors if an existing token can satisfy the need.
 

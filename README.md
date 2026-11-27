@@ -1,117 +1,102 @@
-# Wai Hyn Htun Portfolio
+# Wai Hyn Htun — Portfolio
 
-This repository runs as a Create React App portfolio with GitHub Pages deployment handled by GitHub Actions. The UI is a dependency-free React build using a custom "Midnight Navy" design system (navy blue over near-black) tuned for recruiters and hiring managers.
+Personal portfolio for a senior full-stack software engineer, live at
+**https://kamkyi.github.io/portfolio/**.
+
+Create React App, no UI framework, deployed to GitHub Pages by GitHub Actions. The design system is
+"Paper & Phosphor": a modern-retro look with light and dark themes, editorial serif headings, IBM Plex
+Sans/Mono, and restrained retro computing details (see `AGENTS.md`).
 
 ## Stack
 
-- React 18 (no UI framework — plain JSX + CSS Grid/Flexbox)
-- Custom CSS design system in `src/styles.css` (tokens in `:root`)
-- Bootstrap Icons via CDN
-- GitHub Actions Pages deployment
+- React 18 + `react-scripts` 5 (Create React App)
+- Plain CSS design system in `src/styles.css` (all tokens in `:root` / `[data-theme]`)
+- Bootstrap Icons and Google Fonts via CDN (loaded without blocking first paint)
+- GitHub Actions → GitHub Pages (`.github/workflows/pages.yml`)
 
-## Project Structure
+## Project structure
 
 ```text
-portfolio/
-├── public/
-│   ├── index.html
-│   ├── profile.jpg
-│   ├── mr-wai-hyn-htun-cv.pdf
-│   ├── wai-hyn-htun-resume.docx
-│   ├── certificates/          # Google/Coursera credential (PDF + preview image)
-│   ├── resume/                # Current resume (+ archive/ for superseded versions)
-│   └── images/                # Certificate and document scans
-├── src/
-│   ├── App.js
-│   ├── index.js
-│   ├── portfolioData.js
-│   └── styles.css
-├── .github/workflows/pages.yml
-├── package.json
-└── README.md
+src/
+├── portfolioData.js          # ALL content: profile, experience, projects, skills, credentials
+├── site.config.json          # site URL + GitHub username and dashboard settings
+├── App.js                    # page composition
+├── components/               # one file per section + shared primitives
+├── lib/
+│   ├── github-normalize.mjs  # pure GitHub helpers shared by the browser and the build script
+│   ├── useGitHubData.js      # snapshot → live API → cache logic for the dashboard
+│   └── env.js                # asset paths, theme, date helpers
+└── styles.css
+scripts/
+└── fetch-github-data.mjs     # writes public/data/github.json before each build
+public/
+├── resume/Wai_Hyn_Htun_CV.pdf  # the CV offered for download
+├── data/github.json            # GitHub snapshot (generated; committed as a fallback)
+├── images/thumbs, images/large # optimized copies of certificate scans (originals untouched)
+└── index.html                  # SEO, Open Graph, Schema.org Person, theme pre-paint script
 ```
 
-## Local Development
+## Everyday maintenance
 
-1. Install dependencies:
+**Update the CV:** replace `public/resume/Wai_Hyn_Htun_CV.pdf` (keep the file name, or change
+`RESUME.file` in `src/portfolioData.js`), then update the matching text in `src/portfolioData.js`.
+Every claim on the site should be traceable to the CV or a public repository.
+
+**Change the GitHub account:** edit `github.username` in `src/site.config.json`. Nothing else is
+hard-coded.
+
+**Add a credential:** add the scan to `public/images/`, create a 640px thumbnail in
+`public/images/thumbs/` and a 1600px preview in `public/images/large/`, then add an entry to
+`CREDENTIALS`. On macOS:
 
 ```bash
-npm install
+sips -s format jpeg -s formatOptions 70 -Z 640  public/images/scan.jpg --out public/images/thumbs/scan.jpg
+sips -s format jpeg -s formatOptions 72 -Z 1600 public/images/scan.jpg --out public/images/large/scan.jpg
 ```
 
-2. Start the development server:
+## GitHub dashboard: how the data flows
+
+1. **Build time:** `npm run build` runs the `prebuild` hook (`scripts/fetch-github-data.mjs`). It reads
+   public GitHub data (profile, repositories, recent events, the contribution calendar and pinned
+   repositories) and writes `public/data/github.json`. It never fails the build. If GitHub is
+   unreachable it keeps the previous snapshot, and any section it could not refresh is listed in `stale`.
+2. **In the browser:** the dashboard renders the snapshot immediately, then requests live profile,
+   repository and event data from the public REST API (no token). Live responses are cached in
+   `localStorage` for 30 minutes to stay within GitHub's 60 requests/hour unauthenticated limit.
+3. **Labelling:** a badge always says whether the visitor sees **Live**, **Cached** or **Snapshot**
+   data. If both sources fail, the section shows an explicit error state and invents no numbers.
+
+No personal access token is required or used. If `GITHUB_TOKEN` is set in the environment, the build
+script uses it for request headers only. It is never written to any file.
+
+Refresh the snapshot manually with `npm run snapshot:github`, or skip it with `SKIP_GITHUB_SNAPSHOT=1`.
+
+## Local development
 
 ```bash
-npm start
-```
-
-3. Build for production:
-
-```bash
-npm run build
+npm ci
+npm start          # dev server
+npm test           # Jest tests (content guards + GitHub normalizers + dashboard fallbacks)
+npm run build      # production build into build/
 ```
 
 ## Deployment
 
-GitHub Pages deployment is configured through `.github/workflows/pages.yml`.
+The existing workflow is unchanged: pushing to `main` runs `npm ci` → `npm run build` (including the
+GitHub snapshot hook) → uploads `build/` to GitHub Pages. Repository settings: **Settings → Pages →
+Source: GitHub Actions**.
 
-Required GitHub repository settings:
+`package.json` sets `"homepage": "https://kamkyi.github.io/portfolio"`, so all assets resolve under
+`/portfolio/`. If the repository is renamed, update `homepage`, `siteUrl` in `src/site.config.json`,
+and the canonical / Open Graph URLs in `public/index.html` and `public/sitemap.xml`.
 
-1. Open `Settings -> Pages`
-2. Set `Source` to `GitHub Actions`
-3. Push to `main`
+### Other integrations kept as-is
 
-The workflow will:
+- The contact form posts to the existing Cloudflare Worker in `telegram-worker/`. The bot token lives
+  in the worker's environment and never appears in the site bundle.
+- `api/portfolio-agent.js` and `vercel.json` belong to an optional Vercel deployment and are not used
+  by the GitHub Pages site.
 
-- install dependencies with `npm ci`
-- build the React app
-- publish the `build/` output to GitHub Pages
+## License
 
-The app is configured with:
-
-```json
-"homepage": "https://kamkyi.github.io/portfolio"
-```
-
-If the repository name or owner changes, update the `homepage` field in `package.json`.
-
-## Notes
-
-- Portfolio content is centralized in `src/portfolioData.js`
-- Static assets used by the React app live under `public/` and are referenced through `process.env.PUBLIC_URL` so they resolve correctly under the `/portfolio` Pages base path
-- Certificates render from `CERTIFICATES` in `src/portfolioData.js`. The entry flagged `featured: true` (the Google/Coursera Python credential) always renders first, in the large highlighted card
-- The Telegram quick-message form still posts to the existing Cloudflare Worker endpoint
-
-Optional environment variable:
-
-```bash
-OPENAI_VECTOR_STORE_ID=vs_...
-```
-
-If `OPENAI_VECTOR_STORE_ID` is set, the assistant can use OpenAI file search against uploaded resume files such as `mr-wai-hyn-htun-cv.pdf`.
-
-Deployment note:
-
-- GitHub Pages alone cannot run `/api/portfolio-agent`
-- Use Vercel or another host with server-side functions
-- If your backend lives elsewhere, update `data-agent-endpoint` in `index.html`
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own portfolio. If you create improvements that could benefit others, pull requests are welcome!
-
-## 📧 Contact
-
-**Wai Hyn Htun**
-
-- Email: waihynhtun90s@gmail.com
-- LinkedIn: [Your LinkedIn Profile]
-- GitHub: [kamkyi](https://github.com/kamkyi)
-
----
-
-_Built with React 18 and a custom CSS design system._
+MIT

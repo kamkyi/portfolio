@@ -14,8 +14,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "prebuild": "node scripts/fetch-github-data.mjs",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "snapshot:github": "node scripts/fetch-github-data.mjs",
     "eject": "react-scripts eject",
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && wrangler dev"

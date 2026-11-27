@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://kamkyi.github.io/portfolio/",
+  "github": {
+    "username": "kamkyi",
+    "snapshotPath": "data/github.json",
+    "liveCacheMinutes": 30,
+    "recentRepoLimit": 6,
+    "activityLimit": 8
+  }
+}

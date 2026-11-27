@@ -1,748 +1,504 @@
+/*
+ * Single source of truth for portfolio content.
+ *
+ * Every claim here is traceable to the current CV
+ * (public/resume/Wai_Hyn_Htun_CV.pdf) or to a public GitHub repository.
+ * When the CV changes, update this file and replace the PDF; the UI reads
+ * everything from here.
+ */
+import siteConfig from "./site.config.json";
+
+export const SITE = {
+  url: siteConfig.siteUrl,
+  github: siteConfig.github,
+};
+
 export const PROFILE = {
   name: "Wai Hyn Htun",
-  role: "Technical Lead · Python / Django Full Stack",
-  subRole: "Senior Full Stack Developer · 12+ years",
+  initials: "WH",
+  title: "Senior Full-Stack Software Engineer",
+  focus: "Python, Django, React and TypeScript",
   location: "Bangkok, Thailand",
   email: "waihynhtun90s@gmail.com",
   phone: "+66 94 712 4485",
+  phoneHref: "tel:+66947124485",
   whatsapp: "https://wa.me/66947124485",
-  linkedin: "https://linkedin.com/in/waihynhtun",
-  github: "https://github.com/kamkyi",
+  linkedin: "https://www.linkedin.com/in/wai-hyn-htun",
+  linkedinLabel: "linkedin.com/in/wai-hyn-htun",
+  github: `https://github.com/${siteConfig.github.username}`,
+  githubLabel: `github.com/${siteConfig.github.username}`,
+  yearsExperience: "12+",
+  availability: "Open to senior full-stack and senior software engineering roles",
+};
+
+export const RESUME = {
+  file: "resume/Wai_Hyn_Htun_CV.pdf",
+  downloadName: "Wai_Hyn_Htun_CV.pdf",
+  label: "Download CV",
+  format: "PDF",
+  updated: "November 2026",
 };
 
 export const NAV_ITEMS = [
-  { id: "snapshot", label: "Role Fit" },
-  { id: "stack", label: "Expertise" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Impact" },
-  { id: "certificates", label: "Credentials" },
-  { id: "resume", label: "Resume" },
-  { id: "contact", label: "Contact", accent: true },
+  { id: "projects", label: "Projects" },
+  { id: "expertise", label: "Expertise" },
+  { id: "github", label: "GitHub" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
 ];
 
-export const HERO_STACK = [
-  "Python",
-  "Django",
-  "Django REST",
-  "React.js",
-  "TypeScript",
-  "Node.js",
-  "REST APIs",
-  "PostgreSQL",
-  "Redis",
-  "Celery",
-  "Docker",
-  "CI/CD",
-  "Linux",
-  "WorkOS AuthKit",
+export const HERO = {
+  intro:
+    "I build Django REST APIs, React and TypeScript interfaces, and the sign-in and access rules that hold them together. Twelve years in, I still start performance work the same way: measure the slow path, change one thing, and prove the output did not move.",
+  specializations: [
+    "Python / Django / DRF",
+    "React / TypeScript",
+    "REST API design",
+    "Authentication & RBAC",
+    "Query performance",
+    "PHP / Laravel",
+  ],
+};
+
+/* Lines rendered by the hero terminal. Keep them short; they are decorative
+   but also read by screen readers as plain text. */
+export const TERMINAL_SCRIPT = [
+  { type: "cmd", text: "whoami" },
+  { type: "out", text: "wai-hyn-htun · senior full-stack software engineer" },
+  { type: "cmd", text: "cat focus.txt" },
+  { type: "out", text: "python  django  drf  react  typescript" },
+  { type: "cmd", text: "git log --career --oneline" },
+  { type: "log", hash: "2021", text: "issara-institute    engineer (level 3)" },
+  { type: "log", hash: "2018", text: "yoma-strategic      full stack developer" },
+  { type: "log", hash: "2017", text: "oway-travels        backend developer" },
+  { type: "log", hash: "2014", text: "myanmar-digital     web application developer" },
+  { type: "cmd", text: "./bench kpi-api --local" },
+  { type: "metric", label: "queries/request", before: "269", after: "11" },
+  { type: "metric", label: "history count", before: "183–208ms", after: "16–18ms" },
 ];
 
-export const HERO_POINTS = [
-  "Translate business requirements into secure, maintainable Python and React solutions",
-  "Lead architecture, code review, testing, release planning, and production support",
-  "Simplify complex workflows through APIs, automation, integrations, and data performance work",
+/* Verified readouts shown beneath the hero. */
+export const READOUTS = [
+  { value: "12+", label: "years building production web applications" },
+  { value: "269 → 11", label: "DB queries per request on a KPI API (local benchmark)" },
+  { value: "3", label: "backend systems moved onto one WorkOS AuthKit sign-in" },
+  { value: "1,084", label: "cases compared to prove an optimization kept output identical" },
 ];
 
-export const METRICS = [
-  {
-    value: "12+",
-    unit: "Years",
-    copy: "Hands-on software delivery across enterprise and high-traffic platforms.",
-  },
-  {
-    value: "50,000+",
-    unit: "Users served",
-    copy: "Golden Dreams platform users supported across Southeast Asia.",
-  },
-  {
-    value: "20-30%",
-    unit: "Faster APIs",
-    copy: "High-traffic Django APIs improved through profiling, caching, and indexing.",
-  },
-  {
-    value: "3-5",
-    unit: "Engineers led",
-    copy: "Engineers supported through review, standards, planning, and technical guidance.",
-  },
-];
-
-export const HIRING_SNAPSHOT = [
-  {
-    icon: "bi-person-badge",
-    label: "Target role",
-    value: "Technical Lead / Python · Django Full Stack Developer",
-    note: "Corporate tooling, internal platforms, and process automation",
-  },
-  {
-    icon: "bi-code-square",
-    label: "Core delivery stack",
-    value: "Python / Django · React / TypeScript",
-    note: "Backend, frontend, APIs, and production ownership",
-  },
-  {
-    icon: "bi-clock-history",
-    label: "Leadership scope",
-    value: "Architecture through release",
-    note: "Requirements, design, review, CI/CD, support, and documentation",
-  },
-  {
-    icon: "bi-speedometer2",
-    label: "Scale and reliability",
-    value: "50,000+ users · measurable API gains",
-    note: "Performance tuning, secure access, and incident response",
-  },
-  {
-    icon: "bi-mortarboard",
-    label: "Education",
-    value: "B.C.Sc., Computer Science",
-    note: "University of Computer Studies, Mandalay",
-  },
-  {
-    icon: "bi-geo-alt",
-    label: "Location",
-    value: "Bangkok, Thailand",
-    note: "Open to Singapore / Southeast Asia relocation and global remote roles",
-  },
-];
-
-export const TRUST_ITEMS = [
-  {
-    icon: "bi-arrow-repeat",
-    title: "Process to product",
-    copy: "I turn operational requirements into clear workflows, system designs, APIs, and maintainable user interfaces.",
-  },
-  {
-    icon: "bi-patch-check",
-    title: "Quality and governance",
-    copy: "I bring code review, automated testing, CI/CD, release controls, documentation, and disciplined change planning.",
-  },
-  {
-    icon: "bi-diagram-3",
-    title: "Systems thinking",
-    copy: "I design secure integrations, improve data performance, and modernize inherited systems. I use AI tools selectively as accelerators while keeping ownership of design, code, and verification.",
-  },
-];
-
-export const CORE_STACK = [
-  {
-    icon: "bi-filetype-py",
-    name: "Python / Django",
-    level: "Primary",
-    years: "8+ years",
-    lead: true,
-    copy: "Production APIs, object-oriented service design, ORM profiling, Redis caching, Celery task queues, RBAC, and secure authentication.",
-    tags: [
-      "Django",
-      "Django REST Framework",
-      "Python 3",
-      "Node.js",
-      "ORM optimization",
-      "Celery / Redis",
-      "OpenAI API",
-      "Pytest / TDD",
-    ],
-  },
-  {
-    icon: "bi-filetype-tsx",
-    name: "React.js / TypeScript",
-    level: "Primary",
-    years: "7+ years",
-    lead: true,
-    copy: "Typed web applications, reusable components, API integration, responsive UI, accessibility, and shipped React Native products.",
-    tags: [
-      "React 18",
-      "TypeScript",
-      "Hooks & Context",
-      "React Native",
-      "Component systems",
-      "REST integration",
-      "CSS",
-      "Responsive UI",
-    ],
-  },
-  {
-    icon: "bi-database-check",
-    name: "Data & System Performance",
-    level: "Strong",
-    years: "10+ years",
-    copy: "SQL tuning, indexing, N+1 removal, caching, search performance, and practical diagnosis of live-system bottlenecks.",
-    tags: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Redis",
-      "Elasticsearch",
-      "Indexing",
-      "Query tuning",
-    ],
-  },
-  {
-    icon: "bi-hdd-rack",
-    name: "Architecture & Delivery",
-    level: "Strong",
-    years: "8+ years",
-    copy: "Solution and system design, secure integrations, change planning, code review, testing, CI/CD, release controls, and production incident response.",
-    tags: [
-      "Solution design",
-      "UML & data modelling",
-      "WorkOS AuthKit / OIDC",
-      "JWT / JWKS",
-      "Docker",
-      "GitHub Actions",
-      "AWS",
-      "Linux",
-      "Agile / Scrum",
-      "Release & change management",
-    ],
-  },
-];
-
-export const WORK_ITEMS = [
-  {
-    featured: true,
-    tag: "Current project · Issara Institute",
-    title: "CASCADE platform foundation",
-    body: "Contributing to a worker-voice technology and solutions platform for brands, retailers, suppliers, and recruitment agencies.",
-    list: [
-      "Participated in system architecture and core technical decisions",
-      "Established the application foundation for ongoing product delivery",
-      "Integrated WorkOS AuthKit for secure, scalable user authentication",
-    ],
-    impact: "System architecture · WorkOS AuthKit",
-    url: "https://cascade.issarainstitute.org/",
-    urlLabel: "View CASCADE",
-  },
-  {
-    tag: "Requirements to release",
-    title: "Golden Dreams marketplace delivery",
-    body: "Led the design and delivery of worker-to-recruiter workflows within a multilingual platform serving 50,000+ users.",
-    list: [
-      "Translated product needs into architecture, secure APIs, frontend flows, and rollout plans",
-      "Coordinated implementation, review, QA, release documentation, and production follow-up",
-      "Added RBAC and token-based permission controls for worker and internal services",
-    ],
-    impact: "Python / Django · React / TypeScript",
-  },
-  {
-    tag: "Performance and reliability",
-    title: "Faster, safer production systems",
-    body: "Improved inherited and high-traffic applications through evidence-led performance and release work.",
-    list: [
-      "Improved high-traffic Django API response times by 20-30%",
-      "Reduced response times and post-release incidents by about 50% on inherited Yoma platforms",
-      "Used query profiling, ORM cleanup, SQL rewrites, Redis caching, and database indexing",
-    ],
-    impact: "Measured production outcomes",
-  },
-  {
-    tag: "Integrations and automation",
-    title: "Business-critical workflows",
-    body: "Built and supported integrations where reliability, security, and operational clarity mattered.",
-    list: [
-      "Payment gateways and server-to-server transaction flows",
-      "OpenAI API automation for backend content and data workflows",
-      "Booking, fleet, inventory, KPI, HR, and operational dashboard systems",
-    ],
-    impact: "REST APIs · Payments · Search · AI",
-  },
-];
+export const ABOUT = {
+  paragraphs: [
+    "I started in 2014 building PHP applications for client projects in Yangon, turning requirements into relational data models and responsive interfaces. Each role since has added more systems to connect: tour inventory and payment providers at Oway, fleet devices and card payments for a car-sharing platform at Yoma, and today, identity providers and organization-level access control at Issara Institute.",
+    "At Issara I work across the whole stack: Django REST endpoints, React and TypeScript interfaces, and React Native features for multilingual worker services, on systems that handle worker feedback, case referrals and reporting. The problems I enjoy most sit at the seams, where a sign-in flow meets an authorization rule or a harmless-looking ORM call turns into hundreds of queries.",
+    "I am looking for a senior engineering role where I can own systems end to end, raise the quality bar through review and testing, and keep growing toward technical leadership.",
+  ],
+  principles: [
+    {
+      key: "measure",
+      title: "Measure, then optimize.",
+      copy: "Trace the slow path to the query, change one thing, and compare outputs before and after. The KPI API work was checked against 1,084 cases before it shipped.",
+    },
+    {
+      key: "authz",
+      title: "Authorization lives in the API.",
+      copy: "Access rules belong in API permissions and the data model, with the interface reflecting them, not replacing them.",
+    },
+    {
+      key: "repro",
+      title: "Reproduce before you fix.",
+      copy: "Production issues are reproduced in staging first, and changes are tested before release so regressions stay out.",
+    },
+  ],
+  facts: [
+    { label: "Based in", value: "Bangkok, Thailand" },
+    { label: "Experience", value: "12+ years · Thailand & Burma" },
+    { label: "Education", value: "B.C.Sc., University of Computer Studies, Mandalay" },
+    { label: "Languages", value: "Burmese (native) · English (professional working)" },
+  ],
+};
 
 export const EXPERIENCES = [
   {
-    period: "Nov 2021 - Present",
-    role: "Senior Full Stack Developer",
+    id: "issara",
     company: "Issara Institute",
+    role: "Engineer (Level 3)",
+    period: "Nov 2021 — Present",
+    start: "2021",
+    location: "Bangkok, Thailand",
     current: true,
-    companyUrl: "https://www.issarainstitute.org/golden-dreams",
-    companyLinkLabel: "View Golden Dreams",
-    copy: "Own product and technical delivery across the Golden Dreams, CASCADE, and ILM platforms, which help migrant workers access information, support, and ethical job opportunities.",
-    list: [
-      "Own requirements discovery, solution design, implementation, code review, QA coordination, release planning, documentation, and production support",
-      "Improved high-traffic Django API response times by 20-30% with ORM profiling, N+1 removal, Redis caching, and indexing",
-      "Integrated WorkOS AuthKit/OIDC across React and Django services with JWT/JWKS validation, refresh flows, and RBAC",
-      "Build ILM/CASCADE case management, due-diligence, KPI, and notification workflows on Celery/Redis background processing",
-      "Lead code review and technical direction for 3-5 engineers while staying hands-on in complex implementation and debugging",
+    url: "https://www.issarainstitute.org/",
+    summary:
+      "Full-stack engineering on Django and React systems for worker feedback, case management and reporting, shared across organizations with different access needs.",
+    groups: [
+      {
+        label: "Performance",
+        items: [
+          "Reduced database queries for a multilingual KPI API from 269 to 11 per request in a local benchmark by eliminating repeated Django ORM lookups, then compared responses across 1,084 cases to confirm the output was unchanged.",
+          "Optimized the count query behind KPI history pagination; local timings fell from 183–208 ms to 16–18 ms before the requested page is fetched.",
+        ],
+      },
+      {
+        label: "Identity & access",
+        items: [
+          "Integrated WorkOS AuthKit sign-in across 3 backend systems, connected a React application to the shared sign-in flow, and applied organization-level checks to supplier and worker-feedback records.",
+          "Implemented 3 supplier access levels (administrator, contributor, basic user) in a shared case-management system, enforced in API permissions and reflected in frontend controls.",
+        ],
+      },
+      {
+        label: "Product delivery",
+        items: [
+          "Built React and TypeScript interfaces and Django REST endpoints for worker feedback, case referrals and reporting, connecting form validation, database migrations and API responses across the stack.",
+          "Developed React Native features with the team building multilingual worker services, connecting sign-in and QR-based verification requests to existing backend APIs.",
+        ],
+      },
+      {
+        label: "Quality & delivery",
+        items: [
+          "Tested application changes and reproduced production issues in staging, with a formal quality-assurance focus from October 2026.",
+          "Supported Docker deployments on AWS and mentored developers through code reviews.",
+        ],
+      },
     ],
-    tags: [
-      "Python/Django",
-      "React",
-      "TypeScript",
-      "React Native",
-      "Celery/Redis",
-      "WorkOS AuthKit",
-      "CI/CD",
-    ],
+    stack: ["Python", "Django", "DRF", "React", "TypeScript", "React Native", "Expo", "WorkOS AuthKit", "Docker", "AWS"],
   },
   {
-    period: "Jul 2018 - Oct 2021",
-    role: "Senior Software Engineer",
-    company: "Yoma Strategic Holdings",
-    companyUrl: "https://yomastrategic.com/our-businesses/",
-    companyLinkLabel: "View Yoma businesses",
-    copy: "Led backend engineering across mobility, rental, and property platforms within Yoma's diversified business portfolio.",
-    list: [
-      "Brought outsourced systems into internal ownership through codebase assessment, risk planning, and phased delivery",
-      "Reduced response times and post-release incidents by about 50% through SQL tuning and engineering controls",
-      "Built booking, fleet, availability, and payment workflows; introduced review, release, and documentation standards",
+    id: "yoma",
+    company: "Yoma Strategic Holdings Ltd",
+    role: "Full Stack Developer",
+    period: "Jul 2018 — Oct 2021",
+    start: "2018",
+    location: "Yangon, Burma",
+    url: "https://www.yomastrategic.com/",
+    summary:
+      "Built the services and interfaces behind a car-sharing platform: reservations, availability, payments, notifications and connected vehicles.",
+    groups: [
+      {
+        label: "Platform",
+        items: [
+          "Built PHP/Laravel services and React features for vehicle reservations, availability, payments and notifications.",
+          "Integrated fleet-device APIs for vehicle controls, GPS and mileage, using trip mileage to calculate rental charges, and integrated card payments supporting Visa and Mastercard.",
+        ],
+      },
+      {
+        label: "Quality",
+        items: [
+          "Documented REST APIs with OpenAPI and wrote unit, integration and end-to-end tests; used JMeter and New Relic to investigate performance issues.",
+        ],
+      },
     ],
-    tags: ["Laravel/PHP", "React.js", "REST APIs", "Payments", "MySQL", "AWS"],
+    stack: ["PHP", "Laravel", "React", "REST APIs", "OpenAPI", "JMeter", "New Relic"],
   },
   {
-    period: "Feb 2017 - Jun 2018",
-    role: "Software Development Engineer",
-    company: "Oway.com.mm",
-    companyUrl: "https://www.owaytravel.com/content/about-us",
-    companyLinkLabel: "View Oway",
-    copy: "Built backend services for Oway's one-stop travel platform across flights, buses, hotels, cars, and payments.",
-    list: [
-      "Developed booking APIs, search services, and server-to-server payment flows",
-      "Improved Elasticsearch and database performance through query and indexing work",
-      "Implemented authentication and authorization controls for financial endpoints",
+    id: "oway",
+    company: "Oway Travels and Tours",
+    role: "Backend Developer",
+    period: "Feb 2017 — Jun 2018",
+    start: "2017",
+    location: "Yangon, Burma",
+    url: "https://www.owaytravel.com/content/about-us",
+    summary: "Owned the Tours API for online tour bookings and ticketing, and the third-party integrations it depended on.",
+    groups: [
+      {
+        label: "Integrations",
+        items: [
+          "Developed the Laravel Tours API for online tour bookings and ticketing, integrating BeMyGuest inventory and ticketing services and 2C2P payment processing.",
+          "Diagnosed booking and payment integration failures with third-party providers and updated API clients when providers changed their interfaces.",
+        ],
+      },
     ],
-    tags: ["Laravel/PHP", "Booking APIs", "Payments", "Elasticsearch", "MongoDB", "AWS"],
+    stack: ["PHP", "Laravel", "REST APIs", "BeMyGuest API", "2C2P"],
   },
   {
-    period: "Jan 2014 - Jan 2017",
-    role: "Web Application Developer",
+    id: "mds",
     company: "Myanmar Digital Solutions",
-    copy: "Delivered full-stack business software for small and medium-sized clients.",
-    list: [
-      "Translated client requirements into POS, inventory, directory, and web applications",
-      "Delivered responsive interfaces, backend workflows, SQL data models, and third-party integrations",
+    role: "Web Application Developer",
+    period: "Jan 2014 — Jan 2017",
+    start: "2014",
+    location: "Yangon, Burma",
+    summary: "Client web applications from requirements through deployment.",
+    groups: [
+      {
+        label: "Delivery",
+        items: [
+          "Built PHP applications with Laravel, CodeIgniter and MySQL, translating client requirements into relational data models and responsive web interfaces.",
+          "Integrated Google Maps, social sign-in and payment services; added input validation, CSRF protection and session handling, and supported deployments.",
+        ],
+      },
     ],
-    tags: ["PHP", "Laravel", "CodeIgniter", "WordPress", "Bootstrap"],
+    stack: ["PHP", "Laravel", "CodeIgniter", "MySQL", "Google Maps API"],
   },
 ];
 
-export const SKILL_GROUPS = [
+/* Employer work is described at the level of the CV only: no proprietary
+   code, internal system names or client data. */
+export const CASE_STUDIES = [
   {
-    icon: "bi-hdd-network",
-    title: "Backend",
-    tags: [
-      "Python/Django",
-      "Django REST Framework",
-      "Node.js",
-      "Laravel/PHP",
-      "REST APIs",
-      "Celery / Redis task queues",
-      "Scheduled batch workflows",
-      "Workflow automation",
-      "API security",
-      "RBAC",
-      "Authentication and authorization",
+    id: "kpi-api",
+    org: "Issara Institute",
+    title: "A KPI API that stopped asking the database the same question",
+    problem:
+      "A multilingual KPI endpoint repeated Django ORM lookups for every item it returned, and the count behind its history pagination was slow.",
+    approach:
+      "Eliminated the repeated lookups and optimized the pagination count, then compared responses across 1,084 cases to prove the output was unchanged.",
+    readouts: [
+      { label: "Queries / request", before: "269", after: "11" },
+      { label: "History count", before: "183–208 ms", after: "16–18 ms" },
     ],
+    note: "Local benchmark figures.",
+    stack: ["Django", "Django ORM", "DRF", "SQL"],
   },
   {
-    icon: "bi-diagram-3",
-    title: "Architecture & Integration",
-    tags: [
-      "Solution and system design",
-      "Object-oriented design",
-      "UML and data modelling",
-      "Microservice integration",
-      "Service-to-service integration",
-      "WorkOS AuthKit",
-      "OAuth / OIDC",
-      "JWT / JWKS",
-    ],
+    id: "authkit",
+    org: "Issara Institute",
+    title: "One sign-in across three backend systems",
+    problem:
+      "Separate backends and a React application needed a shared sign-in, and records had to stay visible only to the right organizations.",
+    approach:
+      "Integrated WorkOS AuthKit across 3 backend systems, connected the React application to the shared flow, and applied organization-level checks to supplier and worker-feedback records.",
+    readouts: [{ label: "Backends on shared sign-in", value: "3" }],
+    stack: ["WorkOS AuthKit", "OIDC", "JWT", "React", "Django"],
   },
   {
-    icon: "bi-filetype-tsx",
-    title: "Frontend",
-    tags: [
-      "React.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Bootstrap",
-      "Responsive design",
-      "Accessibility",
-    ],
+    id: "rbac",
+    org: "Issara Institute",
+    title: "Three supplier access levels in a shared case-management system",
+    problem:
+      "Administrators, contributors and basic users at supplier organizations needed different rights within the same case-management system.",
+    approach:
+      "Modeled 3 access levels and enforced them in API permissions, with frontend controls that reflect what each role may do.",
+    readouts: [{ label: "Access levels", value: "3" }],
+    stack: ["RBAC", "DRF permissions", "React", "TypeScript"],
   },
   {
-    icon: "bi-database",
-    title: "Database & Performance",
-    tags: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Redis",
-      "Elasticsearch",
-      "Query optimization",
-      "Indexing",
-      "Performance troubleshooting",
-    ],
-  },
-  {
-    icon: "bi-git",
-    title: "Quality & Delivery",
-    tags: [
-      "Docker",
-      "GitHub Actions",
-      "CI/CD",
-      "AWS",
-      "Linux",
-      "Git",
-      "Code review",
-      "Agile/Scrum",
-      "Pytest",
-      "TDD principles",
-      "Unit and integration testing",
-      "Release planning",
-      "Change controls",
-      "Shell scripting",
-      "Monitoring and incident response",
-      "Technical documentation",
-    ],
-  },
-  {
-    icon: "bi-cpu",
-    title: "Integrations",
-    tags: [
-      "OpenAI API",
-      "WorkOS AuthKit",
-      "OIDC / JWT / JWKS",
-      "Workflow automation",
-      "Payment gateways",
-      "Elasticsearch",
-      "React Native / Firebase",
-      "Google Play release management",
-      "Google Maps API",
-      "Third-party integrations",
-    ],
+    id: "car-sharing",
+    org: "Yoma Strategic Holdings",
+    title: "Billing a car-sharing trip from the vehicle itself",
+    problem:
+      "Rental charges depended on real trip distance, and vehicles had to be controlled and tracked remotely.",
+    approach:
+      "Integrated fleet-device APIs for vehicle controls, GPS and mileage, calculated rental charges from trip mileage, and added Visa and Mastercard card payments.",
+    readouts: [{ label: "Card networks", value: "Visa · Mastercard" }],
+    stack: ["Laravel", "React", "Fleet-device APIs", "Payments"],
   },
 ];
 
-export const PROJECTS = [
+export const OPEN_SOURCE = [
   {
+    id: "drf-workos",
+    title: "DRF + WorkOS AuthKit + React",
+    copy: "Authentication example with WorkOS sign-in, a server-side authorization-code exchange, JWT issuance and a protected Django REST Framework view.",
+    stack: ["Django REST Framework", "React", "WorkOS", "JWT"],
+    repo: "https://github.com/kamkyi/DRF-WORK-OS-REACT-JS-CRA-",
+    related: { label: "authkit-login (sign-in UI)", url: "https://github.com/kamkyi/authkit-login" },
+  },
+  {
+    id: "mysql-schema",
+    title: "mysql-schema-to-json",
+    copy: "Python utility that reads MySQL dump files, extracts table definitions and exports columns and foreign-key relationships to JSON.",
+    stack: ["Python", "MySQL", "JSON"],
+    repo: "https://github.com/kamkyi/mysql-schema-to-json",
+  },
+];
+
+/* Grouped strictly from technologies named in the CV. */
+export const EXPERTISE = [
+  {
+    code: "FE",
+    icon: "bi-window",
+    title: "Frontend Engineering",
+    items: ["React", "TypeScript", "JavaScript", "Redux", "Form validation", "Responsive interfaces"],
+  },
+  {
+    code: "BE",
+    icon: "bi-hdd-stack",
+    title: "Backend Engineering",
+    items: ["Python", "Django", "Django REST Framework", "PHP", "Laravel", "CodeIgniter", "REST APIs"],
+  },
+  {
+    code: "MB",
     icon: "bi-phone",
-    label: "Issara Institute",
-    title: "Golden Dreams Platform",
-    copy: "A worker support and job marketplace platform serving 50,000+ migrant workers across Southeast Asia, built with Python/Django, React.js, React Native, TypeScript, and Node.js. I contributed to backend APIs, frontend features, mobile support, marketplace workflows, push notifications, surveys, analytics dashboards, OpenAI API integration, RBAC, and Google Play Store release management.",
-    points: [
-      "Backend APIs, RBAC, and data workflows",
-      "Frontend and mobile application support",
-      "Marketplace workflows, notifications, surveys, analytics, and AI-assisted automation",
-    ],
-    stack: ["Django", "React.js", "TypeScript", "React Native"],
+    title: "Mobile Development",
+    items: ["React Native", "Expo", "QR-based verification flows", "Mobile sign-in"],
   },
   {
-    icon: "bi-briefcase",
-    label: "Issara Institute",
-    title: "Marketplace Feature",
-    copy: "A job marketplace feature that allows workers to browse and apply for recruiter-posted opportunities. My work included architecture, backend API development, frontend implementation, secure data flow design, and integration with the existing Golden Dreams platform.",
-    points: [
-      "Worker-to-recruiter application flow",
-      "API development and frontend implementation",
-      "Integration with existing platform data flows",
-    ],
-    stack: ["Django REST", "React.js", "PostgreSQL"],
+    code: "DB",
+    icon: "bi-database",
+    title: "Database Engineering",
+    items: ["SQL", "MySQL", "Django ORM", "Query optimization", "Database migrations", "Relational data modeling"],
   },
   {
-    icon: "bi-car-front",
-    label: "Yoma Strategic Holdings",
-    title: "Vehicle Booking and Rental Systems",
-    copy: "Booking and rental systems for mobility and fleet operations. My work included backend API development, reservation workflows, real-time availability, payment gateway integration, SQL optimization, inherited Laravel modernization, and release documentation.",
-    points: [
-      "Reservation and availability workflows",
-      "Payment gateway integration",
-      "SQL optimization and Laravel refactoring",
-    ],
-    stack: ["Laravel", "React.js", "MySQL", "AWS"],
+    code: "OPS",
+    icon: "bi-cloud",
+    title: "Cloud & Infrastructure",
+    items: ["Docker", "AWS", "CI/CD", "Staging environments", "Deployments"],
   },
   {
-    icon: "bi-airplane",
-    label: "Oway.com.mm",
-    title: "Travel Booking Platform",
-    copy: "Backend systems for airline, bus, and hotel booking workflows. My work included booking APIs, payment gateway integrations, Elasticsearch search improvements, MongoDB/MySQL data work, database performance tuning, and auth controls for financial endpoints.",
-    points: [
-      "Booking APIs and backend workflows",
-      "Payment gateway integrations",
-      "Elasticsearch and database performance improvements",
-    ],
-    stack: ["PHP", "Elasticsearch", "MongoDB", "Payments"],
+    code: "QA",
+    icon: "bi-check2-square",
+    title: "Testing & Quality",
+    items: ["Automated testing", "Unit tests", "Integration tests", "End-to-end tests", "Regression comparison", "Staging reproduction"],
+  },
+  {
+    code: "SEC",
+    icon: "bi-shield-lock",
+    title: "Architecture & Security",
+    items: ["WorkOS AuthKit", "OpenID Connect", "JWT", "RBAC", "Organization-level authorization", "CSRF protection", "Input validation", "Session handling"],
+  },
+  {
+    code: "DEV",
+    icon: "bi-tools",
+    title: "Tools & Practice",
+    items: ["Git", "Code review", "OpenAPI", "JMeter", "New Relic", "Mentoring"],
   },
 ];
 
-export const RESUMES = [
-  {
-    title: "Technical Lead · Python / Django Full Stack Resume",
-    description:
-      "Current resume. Requirements and solution design, object-oriented implementation, engineering review, CI/CD, testing, release and change management, and production incident response across Python/Django and React/TypeScript.",
-    file: "resume/Wai_Hyn_Htun_Technical_Lead_Python_Full_Stack_Resume.docx",
-    downloadName: "Wai_Hyn_Htun_Technical_Lead_Python_Full_Stack_Resume.docx",
-    updated: "August 2026",
-    primary: true,
-    buttonText: "Download Current Resume",
-  },
-];
+export const EDUCATION = {
+  degree: "Bachelor of Computer Science (B.C.Sc.)",
+  school: "University of Computer Studies, Mandalay",
+  location: "Mandalay, Burma",
+  period: "2010 — 2014",
+  languages: [
+    { name: "Burmese", level: "Native" },
+    { name: "English", level: "Professional working proficiency" },
+  ],
+};
 
 /*
- * Superseded, role-specific resumes kept for reference only.
- * The current resume above consolidates all of these profiles.
+ * Credentials with scanned proof. `thumb` / `preview` are optimized copies of
+ * the original scans (public/images/thumbs, public/images/large); `original`
+ * links the untouched file. The `featured` entry is the Google credential and
+ * is the only element allowed to use the --gold token.
  */
-export const ARCHIVED_RESUMES = [
-  {
-    title: "Technical Lead Resume",
-    description:
-      "Earlier technical-lead version focused on architecture, requirements, engineering quality, and stakeholder delivery.",
-    file: "resume/archive/Wai_Hyn_Htun_Technical_Lead_Resume.docx",
-    downloadName: "Wai_Hyn_Htun_Technical_Lead_Resume.docx",
-    archivedNote: "Superseded · Jun 2026",
-  },
-  {
-    title: "Senior Full Stack Developer Resume",
-    description:
-      "Broad full-stack profile covering Python/Django, React, TypeScript, mobile, cloud, security, and production ownership.",
-    file: "resume/archive/Wai_Hyn_Htun_Senior_Full_Stack_Developer_Resume.docx",
-    downloadName: "Wai_Hyn_Htun_Senior_Full_Stack_Developer_Resume.docx",
-    archivedNote: "Superseded · Jun 2026",
-  },
-  {
-    title: "Python / Django Backend Resume",
-    description:
-      "Backend-focused version covering Django APIs, database optimization, Redis caching, API security, and production troubleshooting.",
-    file: "resume/archive/Wai_Hyn_Htun_Python_Django_Backend_Resume.docx",
-    downloadName: "Wai_Hyn_Htun_Python_Django_Backend_Resume.docx",
-    archivedNote: "Superseded · May 2026",
-  },
-  {
-    title: "React / TypeScript Frontend Resume",
-    description:
-      "Frontend-focused version covering React.js, TypeScript, component architecture, responsive UI, and API integration.",
-    file: "resume/archive/Wai_Hyn_Htun_React_Frontend_Resume.docx",
-    downloadName: "Wai_Hyn_Htun_React_Frontend_Resume.docx",
-    archivedNote: "Superseded · May 2026",
-  },
-];
-
-/*
- * Certificates are ordered by hiring relevance.
- * The Google / Coursera Python certificate is `featured` and always renders first.
- */
-export const CERTIFICATES = [
+export const CREDENTIALS = [
   {
     id: "google-python",
     featured: true,
     issuer: "Google",
-    issuerNote: "Authorized by Google, offered through Coursera",
-    type: "Verified Credential",
+    issuerNote: "Offered through Coursera",
+    type: "Verified credential",
     title: "Crash Course on Python",
     date: "Jul 29, 2026",
-    copy: "Verified Python credential covering data structures, object-oriented programming, and automation scripting.",
-    image: "certificates/google-crash-course-on-python.jpg",
-    file: "certificates/google-crash-course-on-python.pdf",
+    copy: "Python data structures, object-oriented programming and automation scripting.",
+    thumb: "images/thumbs/google-crash-course-on-python.jpg",
+    preview: "images/large/google-crash-course-on-python.jpg",
+    original: "certificates/google-crash-course-on-python.pdf",
     credentialId: "PVQAKZYZ10G4",
     credentialUrl: "https://coursera.org/verify/PVQAKZYZ10G4",
-    skills: ["Python", "OOP", "Data structures", "Automation scripting"],
     alt: "Google Crash Course on Python certificate issued to Wai Hyn Htun via Coursera",
-    aria: "Open the Google Crash Course on Python certificate",
-  },
-  {
-    id: "php-mysql",
-    issuer: "Gusto Higher Education Institute",
-    type: "Professional Training",
-    title: "Dynamic Web Application Development with PHP & MySQL",
-    date: "Jul 9, 2015",
-    copy: "Dynamic web application development, server-side programming, and relational data work.",
-    image: "images/img014.jpg",
-    alt: "Certificate for Dynamic Web Application Development with PHP and MySQL",
-    aria: "Open Dynamic Web Application Development certificate",
-  },
-  {
-    id: "programming-fundamentals",
-    issuer: "Gusto Higher Education Institute",
-    type: "Professional Training",
-    title: "Programming Fundamental Course",
-    date: "May 9, 2014",
-    copy: "Programming fundamentals and core software-development concepts.",
-    image: "images/img016.jpg",
-    alt: "Certificate for Programming Fundamental Course",
-    aria: "Open Programming Fundamental course certificate",
-  },
-  {
-    id: "java-solution",
-    issuer: "Gusto Higher Education Institute",
-    type: "Professional Training",
-    title: "Software Solution with Java",
-    date: "Jul 9, 2014",
-    copy: "Java application development and software problem solving.",
-    image: "images/img017.jpg",
-    alt: "Certificate for Software Solution with Java Course",
-    aria: "Open Software Solution with Java certificate",
-  },
-  {
-    id: "web-java",
-    issuer: "Gusto Higher Education Institute",
-    type: "Professional Training",
-    title: "Web Java Course",
-    date: "Nov 9, 2014",
-    copy: "Java web-development concepts and implementation.",
-    image: "images/img018.jpg",
-    alt: "Certificate for Web Java Course",
-    aria: "Open Web Java course certificate",
-  },
-  {
-    id: "kmd-it",
-    issuer: "KMD",
-    type: "Technical Education",
-    title: "Information Technology Certificate of Competence",
-    date: "Apr 7, 2014",
-    copy: "50 hours of software engineering, Microsoft Access, and Visual Basic .NET training.",
-    image: "images/img019.jpg",
-    alt: "Certificate of competence in Information Technology",
-    aria: "Open Information Technology certificate",
   },
   {
     id: "bcsc-en",
     issuer: "University of Computer Studies, Mandalay",
-    type: "Academic Degree",
-    title: "Bachelor of Computer Science (B.C.Sc.)",
-    copy: "Official English-language degree document from the University of Computer Studies, Mandalay.",
-    image: "images/img020.jpg",
+    type: "Academic degree",
+    title: "Bachelor of Computer Science — English",
+    thumb: "images/thumbs/img020.jpg",
+    preview: "images/large/img020.jpg",
+    original: "images/img020.jpg",
     alt: "Bachelor of Computer Science degree document in English",
-    aria: "Open Bachelor of Computer Science degree document in English",
   },
   {
     id: "bcsc-mm",
     issuer: "University of Computer Studies, Mandalay",
-    type: "Academic Degree",
-    title: "Bachelor of Computer Science (B.C.Sc.) — Myanmar",
-    copy: "Official Myanmar-language counterpart to the B.C.Sc. degree document.",
-    image: "images/img021.jpg",
+    type: "Academic degree",
+    title: "Bachelor of Computer Science — Myanmar",
+    thumb: "images/thumbs/img021.jpg",
+    preview: "images/large/img021.jpg",
+    original: "images/img021.jpg",
     alt: "Bachelor of Computer Science degree document in Myanmar",
-    aria: "Open Bachelor of Computer Science degree document in Myanmar",
+  },
+  {
+    id: "php-mysql",
+    issuer: "Gusto Higher Education Institute",
+    type: "Professional training",
+    title: "Dynamic Web Application Development with PHP & MySQL",
+    date: "Jul 9, 2015",
+    thumb: "images/thumbs/img014.jpg",
+    preview: "images/large/img014.jpg",
+    original: "images/img014.jpg",
+    alt: "Certificate for Dynamic Web Application Development with PHP and MySQL",
+  },
+  {
+    id: "web-java",
+    issuer: "Gusto Higher Education Institute",
+    type: "Professional training",
+    title: "Web Java Course",
+    date: "Nov 9, 2014",
+    thumb: "images/thumbs/img018.jpg",
+    preview: "images/large/img018.jpg",
+    original: "images/img018.jpg",
+    alt: "Certificate for Web Java Course",
+  },
+  {
+    id: "java-solution",
+    issuer: "Gusto Higher Education Institute",
+    type: "Professional training",
+    title: "Software Solution with Java",
+    date: "Jul 9, 2014",
+    thumb: "images/thumbs/img017.jpg",
+    preview: "images/large/img017.jpg",
+    original: "images/img017.jpg",
+    alt: "Certificate for Software Solution with Java Course",
+  },
+  {
+    id: "programming-fundamentals",
+    issuer: "Gusto Higher Education Institute",
+    type: "Professional training",
+    title: "Programming Fundamental Course",
+    date: "May 9, 2014",
+    thumb: "images/thumbs/img016.jpg",
+    preview: "images/large/img016.jpg",
+    original: "images/img016.jpg",
+    alt: "Certificate for Programming Fundamental Course",
+  },
+  {
+    id: "kmd-it",
+    issuer: "KMD",
+    type: "Technical education",
+    title: "Information Technology Certificate of Competence",
+    date: "Apr 7, 2014",
+    thumb: "images/thumbs/img019.jpg",
+    preview: "images/large/img019.jpg",
+    original: "images/img019.jpg",
+    alt: "Certificate of competence in Information Technology",
   },
   {
     id: "matriculation-pass",
     issuer: "Myanmar Board of Examinations",
-    type: "Academic Record",
+    type: "Academic record",
     title: "Matriculation Examination Pass Certificate",
     date: "Nov 17, 2010",
-    copy: "Official matriculation examination pass certificate.",
-    image: "images/img013.jpg",
+    thumb: "images/thumbs/img013.jpg",
+    preview: "images/large/img013.jpg",
+    original: "images/img013.jpg",
     alt: "Myanmar matriculation examination pass certificate",
-    aria: "Open matriculation examination pass certificate",
   },
   {
-    id: "matriculation",
+    id: "matriculation-mark",
     issuer: "Myanmar Board of Examinations",
-    type: "Academic Record",
+    type: "Academic record",
     title: "Matriculation Mark Record",
-    copy: "Official matriculation examination mark record.",
-    image: "images/matriculation-mark.jpeg",
+    thumb: "images/thumbs/matriculation-mark.jpg",
+    preview: "images/large/matriculation-mark.jpg",
+    original: "images/matriculation-mark.jpeg",
     alt: "Matriculation mark record document",
-    aria: "Open matriculation mark document",
   },
 ];
 
-export const SHOWCASES = [
-  {
-    id: "cascade",
-    type: "desktop",
-    label: "Issara Institute · Current Project",
-    title: "CASCADE Platform",
-    copy: "A worker-voice technology and solutions platform for brands, retailers, suppliers, and recruitment agencies. I participated in system architecture, established the application foundation, and integrated WorkOS AuthKit authentication.",
-    frameTitle: "CASCADE by Issara Institute",
-    frameUrl: "https://cascade.issarainstitute.org/",
-    cta: "Visit CASCADE",
-    note: "Live web platform",
-    stack: ["System Architecture", "WorkOS AuthKit", "Authentication"],
-  },
-  {
-    id: "golden-dreams",
-    type: "mobile",
-    label: "Issara Institute",
-    title: "Golden Dreams Mobile App",
-    copy: "A live mobile-first platform supporting migrant workers through practical information and service access in production.",
-    frameTitle: "Golden Dreams Mobile App",
-    frameUrl: "https://app.golden-dreams.org/",
-    cta: "Open Mobile App",
-    note: "Live mobile product",
-    stack: ["React Native", "Django", "TypeScript"],
-  },
-  {
-    id: "oway",
-    type: "desktop",
-    label: "Oway Travel and Tours",
-    title: "Travel Booking Platform",
-    copy: "A travel platform with booking, payments, and product workflows where backend performance and reliability were important day-to-day concerns.",
-    frameTitle: "Oway Travel and Tours",
-    frameUrl: "https://oway.com.mm/",
-    cta: "Visit Live Site",
-    note: "Live web product",
-    stack: ["PHP", "Elasticsearch", "Payments"],
-  },
-  {
-    id: "yoma-fleet",
-    type: "desktop",
-    label: "Yoma Strategic Holdings",
-    title: "Yoma Fleet Mobility Platform",
-    copy: "Operational web software for fleet and mobility workflows with business logic, integrations, and real product usage requirements.",
-    frameTitle: "Yoma Fleet - Yoma Strategic Holdings",
-    frameUrl: "https://www.yomafleet.com/",
-    cta: "Visit Live Site",
-    note: "Live web product",
-    stack: ["Laravel", "React.js", "MySQL"],
-  },
-];
+export const CONTACT = {
+  heading: "Hiring for a senior engineering role?",
+  copy: "I am open to Senior Software Engineer and Senior Full-Stack Developer roles, based in Bangkok and open to remote work. Email is the most direct route; the form below reaches me just as quickly.",
+  channels: [
+    { icon: "bi-envelope", label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { icon: "bi-linkedin", label: "LinkedIn", value: PROFILE.linkedinLabel, href: PROFILE.linkedin, external: true },
+    { icon: "bi-github", label: "GitHub", value: PROFILE.githubLabel, href: PROFILE.github, external: true },
+    { icon: "bi-telephone", label: "Phone", value: PROFILE.phone, href: PROFILE.phoneHref },
+    { icon: "bi-whatsapp", label: "WhatsApp", value: "Message on WhatsApp", href: PROFILE.whatsapp, external: true },
+  ],
+};
 
-export const CONFIDENTIAL_TAGS = [
-  { icon: "bi-box-seam", label: "Inventory Systems" },
-  { icon: "bi-graph-up", label: "Stock Management" },
-  { icon: "bi-speedometer2", label: "KPI Reporting" },
-  { icon: "bi-people", label: "HR Workflows" },
-  { icon: "bi-clipboard-data", label: "Operational Dashboards" },
-];
-
-export const CONTACT_CARDS = [
-  {
-    icon: "bi-envelope",
-    label: "Email",
-    lines: [
-      {
-        href: "mailto:waihynhtun90s@gmail.com",
-        text: "waihynhtun90s@gmail.com",
-      },
-    ],
-  },
-  {
-    icon: "bi-telephone",
-    label: "Phone and WhatsApp",
-    lines: [
-      { href: "tel:+66947124485", text: "+66 94 712 4485" },
-      {
-        href: "https://wa.me/66947124485",
-        text: "WhatsApp chat",
-        external: true,
-      },
-    ],
-  },
-  {
-    icon: "bi-geo-alt",
-    label: "Current Base",
-    text: "Bangkok, Thailand",
-  },
-  {
-    icon: "bi-briefcase",
-    label: "Work Preference",
-    text: "Open to Singapore/SEA relocation and remote global engagement.",
-  },
-  {
-    icon: "bi-link-45deg",
-    label: "Profiles",
-    lines: [
-      {
-        href: "https://linkedin.com/in/waihynhtun",
-        text: "LinkedIn",
-        external: true,
-      },
-      {
-        href: "https://github.com/kamkyi",
-        text: "GitHub",
-        external: true,
-      },
-    ],
-  },
+export const SOCIAL_LINKS = [
+  { icon: "bi-github", label: "GitHub", href: PROFILE.github },
+  { icon: "bi-linkedin", label: "LinkedIn", href: PROFILE.linkedin },
+  { icon: "bi-envelope", label: "Email", href: `mailto:${PROFILE.email}`, internal: true },
 ];
