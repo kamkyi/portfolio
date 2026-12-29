@@ -5,6 +5,7 @@ import {
   parsePinnedHtml,
   summarizeRepos,
 } from "./github-normalize.mjs";
+import { describe, expect, test } from "vitest";
 
 describe("github-normalize", () => {
   test("normalizeProfile rejects empty input and maps public fields", () => {

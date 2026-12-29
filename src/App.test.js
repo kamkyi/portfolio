@@ -2,6 +2,7 @@ import { act } from "react-dom/test-utils";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { CONTACT, EXPERIENCES, PROFILE, RESUME } from "./portfolioData";
+import { vi } from "vitest";
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -9,7 +10,7 @@ let container;
 let root;
 
 async function render(fetchImpl) {
-  global.fetch = jest.fn(fetchImpl);
+  global.fetch = vi.fn(fetchImpl);
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);

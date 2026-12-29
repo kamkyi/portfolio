@@ -5,20 +5,22 @@
   "homepage": "https://kamkyi.github.io/portfolio",
   "dependencies": {
     "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-scripts": "5.0.1"
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "4.3.3",
+    "jsdom": "24.1.3",
     "typescript": "4.9.5",
+    "vite": "5.4.10",
+    "vitest": "2.1.8",
     "wrangler": "^4.83.0"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "vite",
     "prebuild": "node scripts/fetch-github-data.mjs",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "build": "vite build",
+    "test": "vitest run",
     "snapshot:github": "node scripts/fetch-github-data.mjs",
-    "eject": "react-scripts eject",
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && wrangler dev"
   },
