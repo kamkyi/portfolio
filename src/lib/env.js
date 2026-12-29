@@ -1,5 +1,5 @@
-/* GitHub Pages serves the app from /portfolio, so every static asset goes through PUBLIC_URL. */
-export const asset = (path) => `${process.env.PUBLIC_URL}/${path}`;
+/* Vite exposes the configured GitHub Pages base path at build and test time. */
+export const asset = (path) => `${import.meta.env.BASE_URL}${String(path).replace(/^\/+/, "")}`;
 
 export function prefersReducedMotion() {
   return (
